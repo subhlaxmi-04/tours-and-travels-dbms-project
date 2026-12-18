@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/booking.css">
+    <style>
+        .payment-box {
+            width: 45%;
+            margin: 8% auto;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 30px 40px;
+            backdrop-filter: blur(5px);
+        }
+        .payment-box h2 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .textbox input, .textbox select {
+            border: 2px solid #000;
+            border-radius: 5px;
+            outline: none;
+            background: rgba(251,204,78,0.5);
+            color: white;
+            font-size: 18px;
+            width: 50%;
+            height: 35px;
+            padding: 0 8px;
+        }
+        .textbox select option { color: #000; }
+        .textbox input::placeholder { color: white; }
+        .pay-btn {
+            margin-top: 15px;
+        }
+        .pay-btn button {
+            width: 52%;
+            height: 42px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.6s ease;
+            margin: 6px 0;
+        }
+        .pay-btn .btn-pay {
+            background-color: #28a745;
+            color: white;
+        }
+        .pay-btn .btn-pay:hover { background-color: #1e7e34; }
+        .pay-btn .btn-refund {
+            background-color: #dc3545;
+            color: white;
+        }
+        .pay-btn .btn-refund:hover { background-color: #a71d2a; }
+        .amount-display {
+            color: #fff;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <ul>
+            <ul class="list">
+                <li class="logo"><a href="mainPage.html"><img src="earth-globe.png" alt="Logo" style="width:36px;height:36px"></a></li>
+                <div class="search">
+                    <form method="POST" action="info.php">
+                        <input type="text" name="search_p" placeholder="Search.." size="50">
+                        <input type="image" name="submit_p" src="search_icon.png" alt="Search" style="width:22;height:22;margin-left:60px;margin-top:32px;">
+                    </form>
+                </div>
+            </ul>
+            <ul class="list2">
+                <li><a href="mainPage.html">Home</a></li>
+                <li><a href="destination.html">Destination</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </ul>
+    </div>
+
+    <h1 style="color:white; margin-top:7%;">Payment Page</h1>
+
+    <div class="payment-box">
+        <h2>Complete Your Payment</h2>
+
+        <div class="amount-display">
+            Amount to Pay: <strong id="amount">₹ 0</strong>
+        </div>
+
+        <div class="textbox">
+            <input type="text" id="cardName" placeholder="Cardholder Name" maxlength="30">
+        </div>
+        <div class="textbox">
+            <input type="text" id="cardNumber" placeholder="Card Number (16 digits)" maxlength="16" onkeypress="return /[0-9]/i.test(event.key)">
+        </div>
+        <div class="textbox">
+            <input type="text" id="bankName" placeholder="Bank Name">
+        </div>
+        <div class="textbox">
+            <input type="text" id="destination" placeholder="Destination">
+        </div>
+        <div class="textbox">
+            <input type="date" id="travelDate" style="border:2px solid #000;border-radius:5px;background:rgba(251,204,78,0.5);color:white;font-size:16px;width:50%;height:35px;padding:0 8px;">
+        </div>
+        <div class="textbox">
+            <select id="payMethod">
+                <option value="">-- Select Payment Method --</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+        </div>
+
+        <div class="pay-btn">
+            <button class="btn-pay" onclick="processPayment()">Pay Now</button><br>
+            <button class="btn-refund" onclick="processRefund()">Request Refund</button>
+        </div>
+    </div>
+
+    <script>
+        // Get package amount from URL if passed
+        const params = new URLSearchParams(window.location.search);
+        const amt = params.get('amount');
+        if (amt) {
+            document.getElementById('amount').innerText = '₹ ' + amt;
+        } else {
+            document.getElementById('amount').innerText = '₹ 15,000';
+        }
+
+        function processPayment() {
+            var name = document.getElementById('cardName').value.trim();
+            var card = document.getElementById('cardNumber').value.trim();
+            var bank = document.getElementById('bankName').value.trim();
+            var destination = document.getElementById('destination').value.trim();
+            var travelDate = document.getElementById('travelDate').value;
+            var method = document.getElementById('payMethod').value;
+
+            if (!name || !card || !bank || !destination || !travelDate || !method) {
+                alert('Please fill in all payment details.');
+                return;
+            }
+            if (card.length !== 16) {
+                alert('Card number must be 16 digits.');
+                return;
+            }
+
+            alert('Payment Successful!\nDestination: ' + destination + '\nTravel Date: ' + travelDate + '\nThank you for booking with us. Your tour is confirmed!');
+            window.location.href = 'mainPage.html';
+        }
+
+        function processRefund() {
+            var card = document.getElementById('cardNumber').value.trim();
+            var bank = document.getElementById('bankName').value.trim();
+            if (!card || card.length !== 16 || !bank) {
+                alert('Please enter your card number and bank name to process refund.');
+                return;
+            }
+            alert('Refund Requested Successfully!\nYour refund will be processed within 5-7 business days.');
+            window.location.href = 'mainPage.html';
+        }
+    </script>
+</body>
+</html>
